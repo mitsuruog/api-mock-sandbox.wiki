@@ -51,3 +51,25 @@ __userid_get.json__
   "name": "Alice"
 }
 ```
+
+### JSONデータモデル
+
+できれば、API内でJSONデータモデルを作成して使いまわしたい。
+
+`Templates`という仕組みがあり、これを利用することで同様のことが可能。  
+`_template`フォルダを作成して、直下にデータモデルとして再利用したいJSONファイルを置く。
+
+```
+├ _template
+|  └ User.json                   # Userデータモデル
+└ users
+   └ userid_get.json             # GET users/0, users/1 とか 
+```
+
+データモデルをレスポンス用のJSONファイルから利用する場合、次のように記述する。
+
+__userid_get.json__
+```
+"{{User}}"
+```
+
