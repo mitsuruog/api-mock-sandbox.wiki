@@ -26,7 +26,16 @@ users
 ### URLルーティング
 
 `users/:userid`の様なAPIの場合、上のやり方では`userid`の部分がフォルダ固定となる。  
-できれば可変としたい。その場合、ファイル名の先頭に`URLパラメータ名`を付与すると実現できる。
+できれば可変としたい。その場合、まず`config.json`に`routes`の設定をした上で、ファイル名の先頭に`URLパラメータ名`を付与すると実現できる。
+
+__config.json__
+```
+{
+  "routes": [
+    "/users/:userid"
+  ]
+}
+```
 
 ```
 users
@@ -35,6 +44,7 @@ users
 
 `userid_get.json`の中身で、次のようにすることで、`userid`をレスポンスに含めることができる。
 
+__userid_get.json__
 ```
 {
   "id": #{userid},
