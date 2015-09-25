@@ -22,3 +22,22 @@ users
 ```
 
 ## Tips
+
+### URLルーティング
+
+`users/:userid`の様なAPIの場合、上のやり方では`userid`の部分がフォルダ固定となるので、できれば可変としたい。
+ファイル名の先頭に`URLパラメータ名`を付与する。
+
+```
+users
+  └ userid_get.json             # GET users/0, users/1 とか 
+```
+
+`userid_get.json`の中身で、次のようにすることで、`userid`をレスポンスに含めることができる。
+
+```
+{
+  "id": #{userid},
+  "name": "Alice"
+}
+```
